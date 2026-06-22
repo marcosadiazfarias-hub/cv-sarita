@@ -1,0 +1,72 @@
+<div class="cv-container">
+  <header class="cv-header">
+    <div class="profile-pic-container">
+      <img src="img.png" alt="Foto de Perfil" class="profile-pic">
+    </div>
+    <h1>{{ cv.nome }}</h1>
+    <div class="contact-info">
+      <span>📍 {{ cv.contato.local }}</span>
+      <span>
+        <a [href]="whatsappLink" target="_blank" class="contact-link">
+          💬 {{ cv.contato.telefone }}
+        </a>
+      </span>
+      <span>
+        <a href="mailto:{{cv.contato.email}}" class="contact-link">
+          ✉️ {{ cv.contato.email }}
+        </a>
+      </span>
+    </div>
+  </header>
+
+  <main class="cv-body">
+    <section class="cv-section">
+      <h2>Resumo Profissional</h2>
+      <p>{{ cv.resumo }}</p>
+    </section>
+
+    <section class="cv-section">
+      <h2>Competências e Especialidades</h2>
+      <ul class="skills-list">
+        @for (comp of cv.competencias; track $index) {
+        <li>
+          <strong>{{ comp.titulo }}:</strong> {{ comp.descricao }}
+        </li>
+        }
+      </ul>
+    </section>
+
+    <section class="cv-section">
+      <h2>Experiência Profissional</h2>
+      @for (exp of cv.experiencias; track $index) {
+      <div class="experience-card">
+        <div class="exp-header">
+          <h3 class="company">{{ exp.empresa }} | <span class="role">{{ exp.cargo }}</span></h3>
+          <span class="period">{{ exp.periodo }}</span>
+        </div>
+        <ul>
+          @for (atividade of exp.atividades; track $index) {
+          <li>{{ atividade }}</li>
+          }
+        </ul>
+      </div>
+      }
+    </section>
+
+    <div class="grid-2-col">
+      <section class="cv-section">
+        <h2>Formação Acadêmica</h2>
+        <p>{{ cv.formacao }}</p>
+      </section>
+
+      <section class="cv-section">
+        <h2>Ferramentas e Tecnologia</h2>
+        <ul class="tools-list">
+          @for (tool of cv.ferramentas; track $index) {
+          <li>{{ tool }}</li>
+          }
+        </ul>
+      </section>
+    </div>
+  </main>
+</div>
